@@ -13,7 +13,9 @@
 
 ## Запуск локально
 
-Потрібно: Node.js 20+, Docker Desktop.
+## Запуск локально
+
+Потрібно: Node.js 20.19+, Docker Desktop.
 
 ```bash
 git clone https://github.com/TetiCaceres/Foodies-final-project.git
@@ -22,11 +24,26 @@ git checkout dev
 
 npm run setup      # ставить залежності й створює .env з шаблонів
 # впишіть ключі Cloudinary в backend/.env (отримайте в команди)
-npm run db:up      # PostgreSQL у Docker (порт 5433)
+npm run db:setup   # запускає PostgreSQL, застосовує міграції, наповнює даними
 npm run dev        # frontend :5173, backend :3000
 ```
 
-Перевірка: http://localhost:5173 і http://localhost:3000/api/health
+Перевірка: http://localhost:5173, http://localhost:3000/api/health, документація
+http://localhost:3000/api/docs
+
+## База даних
+
+PostgreSQL у Docker (порт 5433), доступ через Prisma ORM.
+
+| Команда                                               | Що робить                                           |
+| ----------------------------------------------------- | --------------------------------------------------- |
+| `npm run db:up`                                       | запускає PostgreSQL                                 |
+| `npm run db:setup`                                    | БД + міграції + seed з `backend/data/*.csv`         |
+| `npm run db:seed`                                     | повторно наповнює даними (безпечно, дублів не буде) |
+| `npm run db:reset`                                    | видаляє БД разом із даними                          |
+| `npm run prisma:migrate -w backend -- --name <назва>` | нова міграція після зміни `schema.prisma`           |
+
+Версію Prisma не оновлюйте без обговорення з командою (зафіксовано 7.x).
 
 ## Корисні команди
 

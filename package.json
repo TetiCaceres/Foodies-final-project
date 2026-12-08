@@ -12,13 +12,16 @@
   "scripts": {
     "setup": "npm install && node scripts/setup.js",
     "dev": "concurrently -n api,web -c blue,green \"npm run dev -w backend\" \"npm run dev -w frontend\"",
-    "db:up": "docker compose --env-file backend/.env up -d",
+    "db:up": "docker compose --env-file backend/.env up -d --wait",
     "db:down": "docker compose down",
     "db:reset": "docker compose down -v && npm run db:up",
     "lint": "npm run lint --workspaces --if-present",
     "build": "npm run build --workspaces --if-present",
     "format": "prettier --write .",
-    "prepare": "husky"
+    "prepare": "husky",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "db:seed": "npm run db:seed -w backend",
+    "db:setup": "npm run db:up && npm run prisma:deploy -w backend && npm run db:seed -w backend"
   },
   "devDependencies": {
     "concurrently": "^10.1.0",
