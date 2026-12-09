@@ -5,13 +5,12 @@
 Веб-застосунок із рецептами: пошук за категорією, інгредієнтом і регіоном, власні та улюблені
 рецепти, підписки на інших користувачів. Фінальний командний проєкт курсів React + Node.js (GoIT).
 
+У цьому репозиторії — backend (REST API). Frontend розробляється в окремому репозиторії.
+
 ## Технології
 
-- **Frontend:** React, Vite, Redux Toolkit, React Router, Formik + Yup, Axios
-- **Backend:** Node.js, Express, PostgreSQL, Swagger (OpenAPI)
-- **Інфраструктура:** Docker Compose, GitHub Actions, GitHub Pages, Render
-
-## Запуск локально
+- **Backend:** Node.js, Express, TypeScript, PostgreSQL, Prisma, Swagger (OpenAPI)
+- **Інфраструктура:** Docker Compose, GitHub Actions, Render
 
 ## Запуск локально
 
@@ -25,11 +24,10 @@ git checkout dev
 npm run setup      # ставить залежності й створює .env з шаблонів
 # впишіть ключі Cloudinary в backend/.env (отримайте в команди)
 npm run db:setup   # запускає PostgreSQL, застосовує міграції, наповнює даними
-npm run dev        # frontend :5173, backend :3000
+npm run dev        # API на http://localhost:3000
 ```
 
-Перевірка: http://localhost:5173, http://localhost:3000/api/health, документація
-http://localhost:3000/api/docs
+Перевірка: http://localhost:3000/api/health, документація http://localhost:3000/api/docs
 
 ## База даних
 
@@ -47,18 +45,21 @@ PostgreSQL у Docker (порт 5433), доступ через Prisma ORM.
 
 ## Корисні команди
 
-| Команда                     | Що робить                         |
-| --------------------------- | --------------------------------- |
-| `npm run dev`               | запускає frontend і backend       |
-| `npm run db:up` / `db:down` | запускає / зупиняє PostgreSQL     |
-| `npm run db:reset`          | видаляє дані БД і запускає заново |
-| `npm run lint`              | перевірка ESLint                  |
-| `npm run build`             | збірка проєкту                    |
-| `npm run format`            | форматування Prettier             |
+| Команда                     | Що робить                          |
+| --------------------------- | ---------------------------------- |
+| `npm run dev`               | запускає backend у режимі розробки |
+| `npm run db:up` / `db:down` | запускає / зупиняє PostgreSQL      |
+| `npm run db:reset`          | видаляє дані БД і запускає заново  |
+| `npm run lint`              | перевірка ESLint                   |
+| `npm run typecheck`         | перевірка типів TypeScript         |
+| `npm run build`             | збірка проєкту                     |
+| `npm run format`            | форматування Prettier              |
 
 ## Змінні оточення
 
-Шаблони: `backend/.env.template`, `frontend/.env.template`. Справжні `.env` не комітимо.
+Шаблон: `backend/.env.template`. Справжній `.env` не комітимо.
+
+`FRONTEND_URL` — адреса фронтенду, з якої дозволені запити до API (CORS).
 
 ## Робота з Git
 
@@ -66,6 +67,7 @@ PostgreSQL у Docker (порт 5433), доступ через Prisma ORM.
 
 ## Посилання
 
+- Репозиторій фронтенду: _буде додано_
 - Swagger: _буде після деплою_
 - Frontend: _буде після деплою_
 
