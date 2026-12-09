@@ -5,5 +5,5 @@ import * as categoriesService from '../services/categoriesServices.js';
 export const getCategories = async (_req: Request, res: Response) => {
   const categories = await categoriesService.getCategories();
 
-  res.status(200).json(categories);
+  res.json(categories);
 };
