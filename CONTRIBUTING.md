@@ -2,7 +2,7 @@
 
 ## Гілки
 
-Створюємо від `dev`: `feature/BE-01-auth`, `feature/FE-03-homepage`, `fix/<опис>`. Прямих push у
+Створюємо від `dev`: `feature/BE-01-auth`, `feature/BE-03-recipes`, `fix/<опис>`. Прямих push у
 `main` і `dev` немає.
 
 ## Коміти
@@ -10,7 +10,7 @@
 Формат: `тип(область): опис`
 
 - `feat(backend): add register endpoint`
-- `fix(frontend): fix modal close on Escape`
+- `fix(backend): return 409 for duplicate email`
 - `chore: update eslint config`
 
 ## Pull Request

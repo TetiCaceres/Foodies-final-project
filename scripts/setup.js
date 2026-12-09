@@ -1,9 +1,6 @@
 import { copyFileSync, existsSync } from 'node:fs';
 
-const files = [
-  ['backend/.env.template', 'backend/.env'],
-  ['frontend/.env.template', 'frontend/.env'],
-];
+const files = [['backend/.env.template', 'backend/.env']];
 
 for (const [from, to] of files) {
   if (existsSync(to)) {
