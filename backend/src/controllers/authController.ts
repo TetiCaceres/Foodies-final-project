@@ -1,10 +1,14 @@
 import type { Request, Response } from 'express';
-import jwt from 'jsonwebtoken';
+import jwt, { type SignOptions } from 'jsonwebtoken';
 import bcrypt from 'bcrypt';
 import prisma from '../config/prisma.js';
+import HttpError from '../helpers/HttpError.js';
 
-const generateToken = (userId: string) =>
-  jwt.sign({ sub: userId }, process.env.JWT_SECRET!, { expiresIn: '24h' });
+const generateToken = (userId: string): string => {
+  const expiresIn = process.env.JWT_EXPIRES_IN as SignOptions['expiresIn'];
+
+  return jwt.sign({ sub: userId }, process.env.JWT_SECRET!, { expiresIn });
+};
 
 export const register = async (req: Request, res: Response) => {
   const { name, email, password } = req.body;
@@ -13,8 +17,7 @@ export const register = async (req: Request, res: Response) => {
     where: { email },
   });
   if (existingUser) {
-    res.status(409).json({ error: 'Username or email already taken' });
-    return;
+    throw new HttpError(409, 'Email in use');
   }
 
   const hashedPassword = await bcrypt.hash(password, 10);
@@ -39,6 +42,7 @@ export const register = async (req: Request, res: Response) => {
       id: newUser.id,
       name: newUser.name,
       email: newUser.email,
+      avatar: newUser.avatar,
     },
     token,
   });
@@ -50,15 +54,13 @@ export const login = async (req: Request, res: Response) => {
   const user = await prisma.user.findUnique({
     where: { email },
   });
-  if (!user) {
-    res.status(401).json({ error: 'Invalid credentials' });
-    return;
+  if (!user || !user.password) {
+    throw new HttpError(401, 'Invalid credentials');
   }
 
   const isPasswordValid = await bcrypt.compare(password, user.password!);
   if (!isPasswordValid) {
-    res.status(401).json({ error: 'Invalid credentials' });
-    return;
+    throw new HttpError(401, 'Invalid credentials');
   }
 
   const token = generateToken(user.id);
@@ -73,14 +75,19 @@ export const login = async (req: Request, res: Response) => {
       id: user.id,
       name: user.name,
       email: user.email,
+      avatar: user.avatar,
     },
     token,
   });
 };
 
 export const logout = async (req: Request, res: Response) => {
+  if (!req.user) {
+    throw new HttpError(401, 'Not authorized');
+  }
+
   await prisma.user.update({
-    where: { id: req.user?.sub },
+    where: { id: req.user.sub },
     data: { token: null },
   });
 

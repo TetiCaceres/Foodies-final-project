@@ -45,7 +45,7 @@ const router = Router();
  *       400:
  *         description: Validation error
  *       409:
- *         description: Username or email already taken
+ *         description: Email is already registered
  */
 router.post('/register', validateBody(registerSchema), ctrlWrapper(register));
 
@@ -53,7 +53,7 @@ router.post('/register', validateBody(registerSchema), ctrlWrapper(register));
  * @swagger
  * /auth/login:
  *   post:
- *     summary: Authenticate user and return JWT
+ *     summary: Log in an existing user
  *     tags: [Auth]
  *     requestBody:
  *       required: true
@@ -76,7 +76,7 @@ router.post('/register', validateBody(registerSchema), ctrlWrapper(register));
  *       400:
  *         description: Validation error
  *       401:
- *         description: Invalid credentials
+ *         description: Invalid email or password
  */
 router.post('/login', validateBody(loginSchema), ctrlWrapper(login));
 
@@ -84,15 +84,15 @@ router.post('/login', validateBody(loginSchema), ctrlWrapper(login));
  * @swagger
  * /auth/logout:
  *   post:
- *     summary: Invalidate current user session token
+ *     summary: Log out current user and invalidate session token
  *     tags: [Auth]
  *     security:
  *       - bearerAuth: []
  *     responses:
  *       204:
- *         description: Logged out successfully
+ *         description: Logged out successfully (no content)
  *       401:
- *         description: Not authorized
+ *         description: Missing, invalid, or revoked Bearer token
  */
 router.post('/logout', authMiddleware, ctrlWrapper(logout));
 
