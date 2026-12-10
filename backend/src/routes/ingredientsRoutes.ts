@@ -23,13 +23,17 @@ const ingredientsRouter = Router();
  *                 properties:
  *                   id:
  *                     type: string
- *                     example: 640c2dd963a319ea671e383b
+ *                     example: 640c2dd963a319ea671e3746
  *                   name:
  *                     type: string
- *                     example: Ackee
+ *                     example: Potatoes
+ *                   description:
+ *                     type: string
+ *                     nullable: true
+ *                     example: A starchy root vegetable that is commonly used in cooking and is a good source of carbohydrates, fiber, and vitamins.
  *                   img:
  *                     type: string
- *                     example: https://ftp.goit.study/img/so-yummy/ingredients/640c2dd963a319ea671e383b.png
+ *                     example: https://ftp.goit.study/img/so-yummy/ingredients/640c2dd963a319ea671e3746.png
  */
 ingredientsRouter.get('/', ctrlWrapper(getIngredients));
 
