@@ -23,8 +23,10 @@ const categoriesRouter = Router();
  *                 properties:
  *                   id:
  *                     type: string
+ *                     example: 6462a6cd4c3d0ddd28897f8d
  *                   name:
  *                     type: string
+ *                     example: Chicken
  */
 categoriesRouter.get('/', ctrlWrapper(getCategories));
 

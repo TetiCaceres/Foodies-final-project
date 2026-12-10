@@ -23,8 +23,10 @@ const areasRouter = Router();
  *                 properties:
  *                   id:
  *                     type: string
+ *                     example: 6462a6f04c3d0ddd28897f9b
  *                   name:
  *                     type: string
+ *                     example: Ukrainian
  */
 areasRouter.get('/', ctrlWrapper(getAreas));
 

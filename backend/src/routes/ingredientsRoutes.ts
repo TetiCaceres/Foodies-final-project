@@ -23,10 +23,13 @@ const ingredientsRouter = Router();
  *                 properties:
  *                   id:
  *                     type: string
+ *                     example: 640c2dd963a319ea671e383b
  *                   name:
  *                     type: string
+ *                     example: Ackee
  *                   img:
  *                     type: string
+ *                     example: https://ftp.goit.study/img/so-yummy/ingredients/640c2dd963a319ea671e383b.png
  */
 ingredientsRouter.get('/', ctrlWrapper(getIngredients));
 
