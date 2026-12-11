@@ -1,7 +1,8 @@
 import type { Prisma } from '../generated/prisma/client.js';
 import prisma from '../config/prisma.js';
 import type { RecipesQuery } from '../validators/recipesValidator.js';
-import { getSkip, countPagination } from '../helpers/pagination.js';
+import { getSkip, countPagination, PaginationQuery } from '../helpers/pagination.js';
+import { isPrismaError } from '../helpers/prismaErrors.js';
 
 const recipeCardSelect = {
   id: true,
@@ -60,3 +61,43 @@ export const listPopularRecipes = () =>
     orderBy: [{ favoritedBy: { _count: 'desc' } }, { createdAt: 'desc' }, { id: 'asc' }],
     take: POPULAR_LIMIT,
   });
+
+export const recipeExists = async (id: string) => {
+  const recipe = await prisma.recipe.findUnique({ where: { id }, select: { id: true } });
+  return recipe !== null;
+};
+
+export const addFavorite = async (userId: string, recipeId: string) => {
+  try {
+    await prisma.userFavorite.create({ data: { userId, recipeId } });
+    return true;
+  } catch (error) {
+    if (isPrismaError(error, 'P2002')) return false;
+    throw error;
+  }
+};
+
+export const removeFavorite = async (userId: string, recipeId: string) => {
+  const { count } = await prisma.userFavorite.deleteMany({ where: { userId, recipeId } });
+  return count > 0;
+};
+
+export const listFavoriteRecipes = async (userId: string, pagination: PaginationQuery) => {
+  const where = { userId };
+
+  const [total, favorites] = await Promise.all([
+    prisma.userFavorite.count({ where }),
+    prisma.userFavorite.findMany({
+      where,
+      select: { recipe: { select: recipeCardSelect } },
+      orderBy: [{ createdAt: 'desc' }, { recipeId: 'asc' }],
+      skip: getSkip(pagination),
+      take: pagination.limit,
+    }),
+  ]);
+
+  return {
+    data: favorites.map(f => f.recipe),
+    pagination: countPagination(total, pagination),
+  };
+};

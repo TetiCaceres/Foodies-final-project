@@ -1,9 +1,18 @@
 import { Router } from 'express';
 
-import { getPopularRecipes, getRecipeById, getRecipes } from '../controllers/recipesControllers.js';
+import {
+  addFavRecipe,
+  getFavRecipes,
+  getPopularRecipes,
+  getRecipeById,
+  getRecipes,
+  removeFromFavRecipes,
+} from '../controllers/recipesControllers.js';
 import ctrlWrapper from '../helpers/ctrlWrapper.js';
 import validateQuery from '../middlewares/validateQuery.js';
 import { recipesQuerySchema } from '../validators/recipesValidator.js';
+import authMiddleware from '../middlewares/authMiddleware.js';
+import { paginationSchema } from '../helpers/pagination.js';
 
 const recipesRouter = Router();
 
@@ -213,7 +222,12 @@ recipesRouter.get('/', validateQuery(recipesQuerySchema), ctrlWrapper(getRecipes
  */
 
 recipesRouter.get('/popular', ctrlWrapper(getPopularRecipes));
-
+recipesRouter.get(
+  '/favorites',
+  authMiddleware,
+  validateQuery(paginationSchema),
+  ctrlWrapper(getFavRecipes),
+);
 /**
  * @openapi
  * /recipes/{id}:
@@ -245,5 +259,7 @@ recipesRouter.get('/popular', ctrlWrapper(getPopularRecipes));
  *               message: Recipe not found
  */
 recipesRouter.get('/:id', ctrlWrapper(getRecipeById));
+recipesRouter.post('/:id/favorites', authMiddleware, ctrlWrapper(addFavRecipe));
+recipesRouter.delete('/:id/favorites', authMiddleware, ctrlWrapper(removeFromFavRecipes));
 
 export default recipesRouter;
