@@ -61,3 +61,31 @@ export const removeFromFavRecipes = async (req: Request, res: Response) => {
   }
   res.status(204).end();
 };
+
+export const getOwnRecipes = async (req: Request, res: Response) => {
+  if (!req.user) {
+    throw new HttpError(401, 'Not authorized');
+  }
+  const pagination: PaginationQuery = res.locals.query;
+  const result = await recipesService.listOwnRecipes(req.user.sub, pagination);
+  res.json(result);
+};
+
+export const deleteRecipe = async (req: Request, res: Response) => {
+  if (!req.user) {
+    throw new HttpError(401, 'Not authorized');
+  }
+  const recipeId = req.params.id as string;
+  const ownerId = await recipesService.findRecipeOwnerId(recipeId);
+  if (!ownerId) {
+    throw new HttpError(404, 'Recipe not found');
+  }
+  if (ownerId !== req.user.sub) {
+    throw new HttpError(403, 'You can delete only your own recipes');
+  }
+  const result = await recipesService.deleteOwnRecipe(recipeId, req.user.sub);
+  if (!result) {
+    throw new HttpError(404, 'Recipe not found');
+  }
+  res.status(204).end();
+};

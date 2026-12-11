@@ -101,3 +101,19 @@ export const listFavoriteRecipes = async (userId: string, pagination: Pagination
     pagination: countPagination(total, pagination),
   };
 };
+
+export const listOwnRecipes = async (ownerId: string, pagination: PaginationQuery) =>
+  listRecipes({ ...pagination, owner: ownerId });
+
+export const findRecipeOwnerId = async (id: string) => {
+  const recipe = await prisma.recipe.findUnique({
+    where: { id },
+    select: { ownerId: true },
+  });
+  return recipe?.ownerId ?? null;
+};
+
+export const deleteOwnRecipe = async (id: string, ownerId: string) => {
+  const { count } = await prisma.recipe.deleteMany({ where: { id, ownerId } });
+  return count > 0;
+};
