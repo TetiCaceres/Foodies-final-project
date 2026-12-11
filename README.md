@@ -5,7 +5,8 @@
 Веб-застосунок із рецептами: пошук за категорією, інгредієнтом і регіоном, власні та улюблені
 рецепти, підписки на інших користувачів. Фінальний командний проєкт курсів React + Node.js (GoIT).
 
-У цьому репозиторії — backend (REST API). Frontend розробляється в окремому репозиторії.
+У цьому репозиторії — backend (REST API). Frontend розробляється в окремому репозиторії:
+[lord-of-the-recipes-front](https://github.com/TetiCaceres/lord-of-the-recipes-front).
 
 ## Технології
 
@@ -67,7 +68,8 @@ PostgreSQL у Docker (порт 5433), доступ через Prisma ORM.
 
 ## Посилання
 
-- Репозиторій фронтенду: _буде додано_
+- Репозиторій фронтенду:
+  [lord-of-the-recipes-front](https://github.com/TetiCaceres/lord-of-the-recipes-front)
 - Swagger: _буде після деплою_
 - Frontend: _буде після деплою_
 
