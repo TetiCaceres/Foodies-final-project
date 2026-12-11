@@ -1,6 +1,6 @@
 import type { Prisma } from '../generated/prisma/client.js';
 import prisma from '../config/prisma.js';
-import type { RecipesQuery } from '../validators/recipesValidator.js';
+import type { RecipesQuery, CreateRecipeBody } from '../validators/recipesValidator.js';
 import { getSkip, countPagination, PaginationQuery } from '../helpers/pagination.js';
 import { isPrismaError } from '../helpers/prismaErrors.js';
 
@@ -116,4 +116,18 @@ export const findRecipeOwnerId = async (id: string) => {
 export const deleteOwnRecipe = async (id: string, ownerId: string) => {
   const { count } = await prisma.recipe.deleteMany({ where: { id, ownerId } });
   return count > 0;
+};
+
+export const findUnknownRefs = async ({ category, area, ingredients }: CreateRecipeBody) => {
+  const ingredientIds = ingredients.map(ingredient => ingredient.id);
+  const [categories, areas, knownIngredients] = await Promise.all([
+    prisma.category.count({ where: { id: category } }),
+    prisma.area.count({ where: { id: area } }),
+    prisma.ingredient.count({ where: { id: { in: ingredientIds } } }),
+  ]);
+  const unknown: string[] = [];
+  if (!categories) unknown.push('category');
+  if (!areas) unknown.push('area');
+  if (knownIngredients !== ingredientIds.length) unknown.push('ingredients');
+  return unknown;
 };
