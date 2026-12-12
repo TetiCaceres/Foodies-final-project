@@ -29,7 +29,7 @@ router.use(authMiddleware);
 
 /**
  * @swagger
- * /api/users/current:
+ * /users/current:
  *   get:
  *     summary: Get current authenticated user profile with counters
  *     tags: [Users]
@@ -45,7 +45,7 @@ router.get('/current', ctrlWrapper(getCurrentUser));
 
 /**
  * @swagger
- * /api/users/avatars:
+ * /users/avatars:
  *   patch:
  *     summary: Update current user avatar
  *     tags: [Users]
@@ -74,7 +74,7 @@ router.patch('/avatars', upload.single('avatar'), ctrlWrapper(updateAvatar));
 
 /**
  * @swagger
- * /api/users/following:
+ * /users/following:
  *   get:
  *     summary: Get paginated list of users the current user follows
  *     tags: [Users]
@@ -101,7 +101,7 @@ router.get('/following', validateQuery(paginationSchema), ctrlWrapper(getUserFol
 
 /**
  * @swagger
- * /api/users/{id}:
+ * /users/{id}:
  *   get:
  *     summary: Get user profile details by ID
  *     tags: [Users]
@@ -116,7 +116,7 @@ router.get('/following', validateQuery(paginationSchema), ctrlWrapper(getUserFol
  *           example: clx9abc12000008l5f1g2h3j4
  *     responses:
  *       200:
- *         description: Public user profile with recipes and followers count
+ *         description: User profile with recipes and followers count
  *       400:
  *         description: Invalid user ID
  *       404:
@@ -126,7 +126,7 @@ router.get('/:id', validateParams(userIdParamSchema), ctrlWrapper(getUserById));
 
 /**
  * @swagger
- * /api/users/{id}/followers:
+ * /users/{id}/followers:
  *   get:
  *     summary: Get paginated list of user followers
  *     tags: [Users]
@@ -164,7 +164,7 @@ router.get(
 
 /**
  * @swagger
- * /api/users/{id}/follow:
+ * /users/{id}/follow:
  *   post:
  *     summary: Follow a user
  *     tags: [Users]
@@ -191,7 +191,7 @@ router.post('/:id/follow', validateParams(userIdParamSchema), ctrlWrapper(follow
 
 /**
  * @swagger
- * /api/users/{id}/follow:
+ * /users/{id}/follow:
  *   delete:
  *     summary: Unfollow a user
  *     tags: [Users]
