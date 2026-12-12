@@ -1,8 +1,9 @@
+import os from 'node:os';
 import path from 'node:path';
 import multer from 'multer';
 import HttpError from '../helpers/HttpError.js';
 
-const TEMP_DIR = path.resolve('backend/uploads/');
+const TEMP_DIR = path.join(os.tmpdir(), 'foodies-uploads');
 
 const storage = multer.diskStorage({
   destination: TEMP_DIR,
