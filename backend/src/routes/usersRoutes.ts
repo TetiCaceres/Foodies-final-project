@@ -113,7 +113,7 @@ router.get('/following', validateQuery(paginationSchema), ctrlWrapper(getUserFol
  *         required: true
  *         schema:
  *           type: string
- *           format: uuid
+ *           example: clx9abc12000008l5f1g2h3j4
  *     responses:
  *       200:
  *         description: Public user profile with recipes and followers count
@@ -138,7 +138,7 @@ router.get('/:id', validateParams(userIdParamSchema), ctrlWrapper(getUserById));
  *         required: true
  *         schema:
  *           type: string
- *           format: uuid
+ *           example: clx9abc12000008l5f1g2h3j4
  *       - in: query
  *         name: page
  *         schema:
@@ -176,12 +176,12 @@ router.get(
  *         required: true
  *         schema:
  *           type: string
- *           format: uuid
+ *           example: clx9abc12000008l5f1g2h3j4
  *     responses:
  *       201:
  *         description: Followed successfully
  *       400:
- *         description: Cannot follow yourself or invalid UUID
+ *         description: Cannot follow yourself or invalid ID
  *       404:
  *         description: User not found
  *       409:
@@ -203,12 +203,12 @@ router.post('/:id/follow', validateParams(userIdParamSchema), ctrlWrapper(follow
  *         required: true
  *         schema:
  *           type: string
- *           format: uuid
+ *           example: clx9abc12000008l5f1g2h3j4
  *     responses:
  *       204:
  *         description: Unfollowed successfully
  *       400:
- *         description: Cannot unfollow yourself or invalid UUID
+ *         description: Cannot unfollow yourself or invalid ID
  *       404:
  *         description: Follow relation not found
  */
